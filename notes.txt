@@ -1,0 +1,3 @@
+WE want to connect to Mongodb in this project.
+
+db.js - is used to make your code clean, reusable, 
