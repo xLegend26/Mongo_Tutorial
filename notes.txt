@@ -1,3 +1,16 @@
 WE want to connect to Mongodb in this project.
 
 db.js - is used to make your code clean, reusable, 
+
+
+
+.find()
+    The find method doesn't return all the document to us. The find methods returns a cursor, or a object that point to a set of documents outlined by our query. Without any arguments inside the find() method is gonna point to the whole collection of documents. But if we adda  filter its going to point to a subset of documents based on that filter.
+    This cursor object that we get returned from the find() method exposes methods that we can use to fetch the data which the cursor points to. Two of these methods are:
+
+    toArray- fetches all the documents that the cursor points to then puts them into an array for us.
+    forEach - Iterates the documents one at a time and then allows us to process each one individually
+
+When we fetch the documents from Mongodb using either method it actaully get documents from the database in batches. This is because our collection can contain huga amount of documents and if we fetch all in one go it would increase the network bandwidth usage. 
+So instead mongodb fetches the documents in smaller batches. The default batch size being 101 documents. For example if we use the find method to get the cursor and then on that cursor we use the foeEach(). It will fetch the first batch of documents.
+The forEach method then iterates that batch of documents so we can process each one. Then after that batch is exhausted it will get the next batch

@@ -21,5 +21,5 @@ module.exports = {
          })
     },
     //This functions job is to return our database connection once we connected to it
-    getDB: () => dbConnection
+    getDb: () => dbConnection
 }
